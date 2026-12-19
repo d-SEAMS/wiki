@@ -14,7 +14,7 @@ The product page is [dseams.info](https://dseams.info). The engine book is [docs
 
 [linkcell](https://linkcell.dseams.info/) is a separate library for periodic neighbour search. d-SEAMS builds cutoff lists and mutual k-nearest lists of that kind. It is not a language binding.
 
-[rgsafemath](https://rgsafemath.rgoswami.me/) is an optional certified floating-point library for compensated dot products, Ozaki Scheme II, and reproducible reductions; see [rgsafemath](explanation/rgsafemath.md).
+[Choosing arithmetic with rgsafemath](explanation/rgsafemath.md) shows how to check the linked library and compare a CHILL+ census with compensated products and reproducible sums.
 
 ## Start here
 
