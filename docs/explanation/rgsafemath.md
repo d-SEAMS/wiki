@@ -77,7 +77,26 @@ gives the error bounds for individual kernels.
 
 ## Interpreting the timings
 
-The [paired 2.19.0 measurements](https://github.com/d-SEAMS/dseams2_repro/blob/dc8bd1600883b5c37f2c71fc9a421718ffd00a1c/results/reference/zen5-rgsafemath-v090/paired/README.org)
+### What changes when the backend is enabled?
+
+The [three-build comparison](https://github.com/d-SEAMS/dseams2_repro/blob/v2.10.0/results/reference/zen5-rgsafemath-v090/README.org)
+holds d-SEAMS at 2.19.0 and changes only the backend. The control
+disables rgsafemath. The other builds use 0.6.0 and 0.9.0. On one
+Zen 5 core, CHILL+ Dot2 took 11.56 ms in the control, 9.98 ms with
+0.6.0 and 5.76 ms with 0.9.0. With eight threads, the control was
+faster than 0.9.0 for FP64, Dot2 and Ozaki-I. Ozaki-II was faster
+with 0.9.0 at both thread counts.
+
+The CLI and six bindings agreed on the ordered CHILL+ labels of
+all 4,096 oxygens in each of three frames, for all five products.
+The [cancellation tests](https://github.com/d-SEAMS/dseams2_repro/blob/v2.10.0/results/reference/zen5-rgsafemath-v090/repro_stress.csv)
+check a different property. In two sums with large cancelling terms,
+both rgsafemath versions recovered the residuals of `8.192e-9` and
+`1.25e-7`. The control returned zero for both.
+
+### What changes between engine revisions?
+
+The [paired 2.19.0 measurements](https://github.com/d-SEAMS/dseams2_repro/blob/v2.10.0/results/reference/zen5-rgsafemath-v090/paired/README.org)
 compare two engine revisions at each product setting on one Zen 5 core.
 For example, Dot2 took 17.48 ms at `c8bfae8b8` and 6.19 ms at
 `v2.19.0` for the same CHILL+ workload. FP64 took 5.15 ms at
