@@ -4,20 +4,34 @@ Quasi-one-dimensional ice is a stack of rings. When two rings of the same size s
 
 The input `examples/inputs/nanotube.lammpstrj` is eight squares of side 2.75 angstrom, stacked every 2.80 angstrom: 32 oxygens. The search reports perfect and imperfect prisms of size 3, 4, 5, and 6.
 
+The graph matters at the ends of the tube. The 2.19.0 Python wheel's `prism_counts` uses the frame's bond graph. A 3.5 angstrom cutoff gives seven perfect square prisms. The CLI, Julia and Rust use the mutual four-nearest-neighbour graph and find five. The Python example runs both counts and plots the mutual count. Put the 2.19.0 `seams` executable on `PATH` for the comparison.
+
 === "Python"
 
     ```python
     # example
+    import subprocess
     from pathlib import Path
 
     from pydseams import read
 
     from examples.render import panel, save
 
-    frame = read("examples/inputs/nanotube.lammpstrj", atom_type=1)
-    rows = frame.prism_counts(max_depth=6)
-    by_size = {size: perfect for size, (perfect, imperfect) in rows.items()}
-    assert all(imperfect == 0 for perfect, imperfect in rows.values())
+    path = "examples/inputs/nanotube.lammpstrj"
+    frame = read(path, atom_type=1, cutoff=3.5, bonded="cutoff")
+    cutoff = frame.prism_counts(max_depth=6)
+    assert cutoff == {3: (0, 0), 4: (7, 0), 5: (0, 0), 6: (0, 0)}
+    print("cutoff", cutoff)
+
+    rows = subprocess.check_output(
+        ["seams", "prisms", path, "--type", "1", "--cutoff", "3.5"], text=True
+    )
+    by_size = {}
+    for line in rows.splitlines():
+        if line.startswith("size "):
+            _, size, _, perfect, _, imperfect = line.split()
+            by_size[int(size)] = int(perfect)
+            assert int(imperfect) == 0
     assert by_size[4] == 5
     assert by_size[3] == by_size[5] == by_size[6] == 0
     print(rows)
@@ -78,4 +92,4 @@ The input `examples/inputs/nanotube.lammpstrj` is eight squares of side 2.75 ang
 
 ![Perfect prisms in the stacked squares](../images/figures/prisms.png)
 
-The engine keeps five perfect tetragonal prisms. Every other size is empty, and there are no imperfect blocks. A render of the stack is in the [gallery](../reference/gallery.md). Why a prism is the one-dimensional ice unit is in [Prisms and cages](../explanation/cages.md).
+The mutual graph keeps five perfect tetragonal prisms. Both graphs give zero for all other sizes and find no imperfect blocks. A render of the stack is in the [gallery](../reference/gallery.md). Why a prism is the one-dimensional ice unit is in [Prisms and cages](../explanation/cages.md).
