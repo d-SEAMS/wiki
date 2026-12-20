@@ -21,9 +21,8 @@ The frame is `examples/inputs/interface_f0.lammpstrj`: 864 oxygens in a box abou
     assert labels["water"] == 434
     assert labels["interfacial"] == 49
     assert labels["cubic"] == 1
-    names = frame._labels
-    z = frame.positions[:, 2]
-    crystal = np.array([name == "hexagonal" for name in names])
+    z = np.asarray(frame.positions)[:, 2]
+    crystal = frame.ice_labels == 1  # Hexagonal ice
     edges = np.arange(z.min(), z.max() + 3.7, 3.7)
     centres, fractions = [], []
     for lo, hi in zip(edges[:-1], edges[1:]):

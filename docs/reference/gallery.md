@@ -6,7 +6,6 @@ Each picture is the coordinates of a tutorial input, coloured by a label the eng
 # example
 from pathlib import Path
 
-import numpy as np
 from pydseams import read
 
 from examples.render import IH, LABEL_COLOUR, scatter
@@ -16,7 +15,11 @@ out = Path("docs/images/gallery")
 
 def by_label(frame):
     frame.chill_plus()
-    return [LABEL_COLOUR[name] for name in frame._labels]
+    names = (
+        "cubic", "hexagonal", "water", "interfacial", "clathrate",
+        "interClathrate", "unclassified", "reCubic", "reHex",
+    )
+    return [LABEL_COLOUR[names[label]] for label in frame.ice_labels]
 
 
 ih = read("examples/inputs/ice1h.lammpstrj", atom_type=1)

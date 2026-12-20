@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import matplotlib
+import numpy as np
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -54,6 +55,7 @@ def save(fig, path) -> None:
 
 
 def scatter(path, xyz, colours, title: str) -> None:
+    xyz = np.asarray(xyz)
     fig = plt.figure(figsize=(5.4, 4.6), facecolor="white")
     ax = fig.add_subplot(111, projection="3d")
     ax.scatter(
