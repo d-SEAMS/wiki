@@ -9,7 +9,6 @@ The cell is part of the configuration. A LAMMPS dump carries the box on every fr
     ```python
     # example
     from pydseams import read
-    import pydseams as ds
 
     crystal = read("examples/inputs/ice1h.lammpstrj", atom_type=1)
     bare = read("examples/inputs/ice1h.xyz", atom_type=1)
@@ -20,7 +19,7 @@ The cell is part of the configuration. A LAMMPS dump carries the box on every fr
     assert bare_labels["water"] == 112
     print("dump", crystal.n_atoms, "xyz", bare.n_atoms, bare_labels)
 
-    con = ds.read("examples/inputs/tiny_multi_cuh2.con")
+    con = read("examples/inputs/tiny_multi_cuh2.con")
     assert con.n_atoms == 4
     print("con", con.n_atoms)
     ```

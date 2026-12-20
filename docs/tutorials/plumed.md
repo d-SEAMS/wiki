@@ -20,7 +20,7 @@ On `examples/inputs/ice1h.lammpstrj` every oxygen is in a hexagonal cage and in 
     cages = frame.cages()
     labels = frame.chill_plus()
     rings = frame.ring_census(max_size=6)
-    nice = cages.n_ih + cages.n_ic - cages.n_both
+    nice = frame.n_atoms - cages.n_water
     assert (nice, cages.n_ih, cages.n_ic) == (128, 128, 0)
     assert labels["hexagonal"] == 128
     assert rings[6] == 256

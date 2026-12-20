@@ -12,12 +12,11 @@ The in-plane histogram is the same idea after the coordinates are projected onto
     from pathlib import Path
 
     import numpy as np
-    import pydseams as ds
     from pydseams import read
 
     from examples.render import IC, IH, panel, save
 
-    bulk = ds.read("examples/inputs/ice1h.lammpstrj", atom_type=1)
+    bulk = read("examples/inputs/ice1h.lammpstrj", atom_type=1)
     radius, value = bulk.rdf(1, 1, cutoff=6.0, binwidth=0.1)
     radius = np.asarray(radius)
     value = np.asarray(value)
@@ -26,7 +25,8 @@ The in-plane histogram is the same idea after the coordinates are projected onto
     print("3D peak", float(radius[peak]), float(value[peak]))
 
     sheet = read("examples/inputs/monolayer.lammpstrj", atom_type=1)
-    r2, g2 = sheet.rdf_2d(tempfile.mkdtemp(), cutoff=8.0, binwidth=0.1)
+    with tempfile.TemporaryDirectory() as output:
+        r2, g2 = sheet.rdf_2d(output, cutoff=8.0, binwidth=0.1)
     r2 = np.asarray(r2)
     g2 = np.asarray(g2, dtype=float)
     assert np.isfinite(g2).all()

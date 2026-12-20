@@ -11,7 +11,7 @@ A hydrate cell is often triclinic. Distances, rings, and cages use the full cell
     from pydseams import read
 
     frame = read("examples/inputs/genice_sH.lammpstrj", atom_type=1)
-    box = frame.box
+    box = list(frame.cloud.boxLow) + frame.box
     assert len(box) == 9
     assert abs(float(box[6]) - (-6.21061)) < 1e-3
     small = frame.cages_by_signature("512", edge="none")
@@ -38,6 +38,6 @@ A hydrate cell is often triclinic. Distances, rings, and cages use the full cell
     grep -q "signature 5:12,6:8 cages 4 atoms 120" examples/output/sh-cages.txt
     ```
 
-The nine box numbers are the origin, the three lengths, and the three tilts `xy`, `xz`, `yz`. An orthorhombic frame reports the three lengths only. The sH frame reports all nine, and index 6 is `xy`.
+`frame.box` contains three lengths for an orthorhombic cell. For a tilted LAMMPS cell it contains the three bounding spans and the tilts `xy`, `xz`, `yz`. The example prepends the three lower bounds from `frame.cloud.boxLow`, placing `xy` at index 6.
 
 LAMMPS writes the tilt on the `ITEM: BOX BOUNDS` lines (`xy xz yz` when any tilt is nonzero). Keep that header. A coordinate-only file has no cell, which is the case the [reader guide](readers.md) shows with an XYZ of ice Ih.

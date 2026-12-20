@@ -11,9 +11,7 @@ A nucleus is the largest cluster of ice-like molecules, and the thing you track 
     from pathlib import Path
 
     import numpy as np
-    import pydseams as ds
-    from pydseams import read
-    from pydseams import Trajectory
+    from pydseams import Trajectory, read
     from pydseams.features import IceFeaturizer
 
     from examples.render import IC, IH, panel, save

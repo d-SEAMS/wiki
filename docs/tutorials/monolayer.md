@@ -16,7 +16,8 @@ A flat sheet of water is a two-dimensional network. The ice is the primitive rin
     from examples.render import panel, save
 
     frame = read("examples/inputs/monolayer.lammpstrj", atom_type=1)
-    rings = frame.monolayer_rings(tempfile.mkdtemp(), sheet_area=22.0 * 22.0, max_depth=6)
+    with tempfile.TemporaryDirectory() as output:
+        rings = frame.monolayer_rings(output, sheet_area=22.0 * 22.0, max_depth=6)
     assert rings[4]["count"] == 64
     assert rings[4]["coverage_xy"] == 100.0
     assert rings[3]["count"] == rings[5]["count"] == rings[6]["count"] == 0

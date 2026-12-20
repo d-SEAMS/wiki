@@ -8,7 +8,6 @@ The input `examples/inputs/nanotube.lammpstrj` is eight squares of side 2.75 ang
 
     ```python
     # example
-    import tempfile
     from pathlib import Path
 
     from pydseams import read
@@ -16,8 +15,9 @@ The input `examples/inputs/nanotube.lammpstrj` is eight squares of side 2.75 ang
     from examples.render import panel, save
 
     frame = read("examples/inputs/nanotube.lammpstrj", atom_type=1)
-    rows = frame.find_prisms(tempfile.mkdtemp())
-    by_size = {row["size"]: row["perfect"] for row in rows}
+    rows = frame.prism_counts(max_depth=6)
+    by_size = {size: perfect for size, (perfect, imperfect) in rows.items()}
+    assert all(imperfect == 0 for perfect, imperfect in rows.values())
     assert by_size[4] == 5
     assert by_size[3] == by_size[5] == by_size[6] == 0
     print(rows)
