@@ -25,7 +25,7 @@ This repository has no `vX.Y.Z` release tag yet. The notes below summarize `main
 
 ### Changed
 
-- Python examples read trajectories through the public `pydseams.read` function shared by the 2.14 and 2.19 wheels.
+- Python examples use `pydseams.read` from the 2.19.0 wheel and the same engine version as the CLI, Julia and Rust.
 - Antics analytics on the published site.
 - Repository links point at the d-SEAMS organisation.
 - Community pages moved out of the main learning path, and the 2020 SQM plan is archived as a course artifact.
