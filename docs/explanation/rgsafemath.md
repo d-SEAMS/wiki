@@ -116,7 +116,7 @@ against 31.20 ms at the baseline. Measure the stages your analysis uses.
 
 ### What changes for a binding?
 
-The [binding measurements](https://github.com/d-SEAMS/dseams2_repro/blob/7de46c7938834ff6f0b7875058fbc1a07921a670/results/reference/zen5-binding-revisions-219/README.org)
+The [binding measurements](https://github.com/d-SEAMS/dseams2_repro/blob/5313da12f86c71ab078067585d1877d3d415c4e2/results/reference/zen5-binding-revisions-219/README.org)
 compare the 2.18.8 and 2.19.0 sources for the engine and each binding
 together. For Julia, the 2.19.0 source is the
 [release commit](https://github.com/d-SEAMS/Dseams.jl/commit/23dad764fcb8bae30fb878df4fbb8d9b1fe5713b).
@@ -139,6 +139,11 @@ Lua timed published CHILL+, and the CLI included process launch and
 input from two files. Fortran, Julia and Rust timed CHILL. All seven
 also computed published CHILL+ on three common frames outside the timer.
 The ordered labels for those frames matched in all 224 processes.
+
+A [repeat with the portable runner](https://github.com/d-SEAMS/dseams2_repro/blob/5313da12f86c71ab078067585d1877d3d415c4e2/results/reference/zen5-binding-revisions-219/replay/summary.csv)
+checked the loaded libraries and ran 224 fresh processes. The speedups
+ranged from 1.21× for Lua FP64 to 4.71× for Python Ozaki-I. Both run
+orders again favoured 2.19.0 across all 28 comparisons.
 
 ## Checking nearly planar rings
 
