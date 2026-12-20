@@ -10,7 +10,7 @@ Ice Ih at 1 bar has an oxygen-oxygen contact near 2.75 angstrom. 3.5 angstrom si
     # example
     from pathlib import Path
 
-    from dseams.userframe import read
+    from pydseams import read
 
     from examples.render import IH, WATER, panel, save
 

@@ -12,7 +12,7 @@ On `examples/inputs/ice1h.lammpstrj` every oxygen is in a hexagonal cage and in 
     # example
     from pathlib import Path
 
-    from dseams.userframe import read
+    from pydseams import read
 
     from examples.render import IH, panel, save
 

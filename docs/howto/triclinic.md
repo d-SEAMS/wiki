@@ -8,7 +8,7 @@ A hydrate cell is often triclinic. Distances, rings, and cages use the full cell
 
     ```python
     # example
-    from dseams.userframe import read
+    from pydseams import read
 
     frame = read("examples/inputs/genice_sH.lammpstrj", atom_type=1)
     box = frame.box

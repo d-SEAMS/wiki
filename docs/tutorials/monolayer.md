@@ -11,7 +11,7 @@ A flat sheet of water is a two-dimensional network. The ice is the primitive rin
     import tempfile
     from pathlib import Path
 
-    from dseams.userframe import read
+    from pydseams import read
 
     from examples.render import panel, save
 

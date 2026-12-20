@@ -12,7 +12,7 @@ The crystal is `examples/inputs/ice1h.lammpstrj`. The disordered frame is `examp
     # example
     from pathlib import Path
 
-    from dseams.userframe import read
+    from pydseams import read
 
     from examples.render import IH, WATER, panel, save
 

@@ -13,7 +13,7 @@ The in-plane histogram is the same idea after the coordinates are projected onto
 
     import numpy as np
     import pydseams as ds
-    from dseams.userframe import read
+    from pydseams import read
 
     from examples.render import IC, IH, panel, save
 

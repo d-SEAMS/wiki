@@ -18,7 +18,7 @@ Run the blocks from the repository root.
     # example
     from pathlib import Path
 
-    from dseams.userframe import read
+    from pydseams import read
 
     from examples.render import IC, IH, panel, save
 

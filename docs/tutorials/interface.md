@@ -11,7 +11,7 @@ The frame is `examples/inputs/interface_f0.lammpstrj`: 864 oxygens in a box abou
     from pathlib import Path
 
     import numpy as np
-    from dseams.userframe import read
+    from pydseams import read
 
     from examples.render import IH, WATER, panel, save
 

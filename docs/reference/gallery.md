@@ -7,7 +7,7 @@ Each picture is the coordinates of a tutorial input, coloured by a label the eng
 from pathlib import Path
 
 import numpy as np
-from dseams.userframe import read
+from pydseams import read
 
 from examples.render import IH, LABEL_COLOUR, scatter
 

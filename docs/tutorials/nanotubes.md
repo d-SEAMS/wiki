@@ -11,7 +11,7 @@ The input `examples/inputs/nanotube.lammpstrj` is eight squares of side 2.75 ang
     import tempfile
     from pathlib import Path
 
-    from dseams.userframe import read
+    from pydseams import read
 
     from examples.render import panel, save
 

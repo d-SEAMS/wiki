@@ -12,7 +12,7 @@ A nucleus is the largest cluster of ice-like molecules, and the thing you track 
 
     import numpy as np
     import pydseams as ds
-    from dseams.userframe import read
+    from pydseams import read
     from pydseams import Trajectory
     from pydseams.features import IceFeaturizer
 

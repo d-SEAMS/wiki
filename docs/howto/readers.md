@@ -8,7 +8,7 @@ The cell is part of the configuration. A LAMMPS dump carries the box on every fr
 
     ```python
     # example
-    from dseams.userframe import read
+    from pydseams import read
     import pydseams as ds
 
     crystal = read("examples/inputs/ice1h.lammpstrj", atom_type=1)
