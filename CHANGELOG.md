@@ -11,6 +11,7 @@ This repository has no `vX.Y.Z` release tag yet. The notes below summarize `main
 
 ### Added
 
+- The arithmetic guide compares the CHILL+ census for five products and four reductions on the 2.19.0 ice Ih example. The runner checks the linked rgsafemath version and uses the same Linux package for the CLI, Julia and Rust.
 - Meerkat adoption statistics page, with a weekly workflow that refreshes the public metrics snapshot.
 - Open Graph, Twitter card, JSON-LD, `robots.txt`, and `llms.txt`.
 - Worked ice-analysis examples, and a Diataxis layout for tutorials, how-to, explanation, and reference.

@@ -52,15 +52,15 @@ jobs:
         with:
           version: "0.12.5"
           enable-cache: true
-      - name: libseams 2.14.0
+      - name: libseams 2.19.0
         run: |
-          curl -fsSL -o libseams.tar.gz -L https://github.com/d-SEAMS/seams-core/releases/download/v2.14.0/libseams-2.14.0-linux-x86_64.tar.gz
-          echo "e745ebb3039bb17febdfded579c47cd6d8268e919d823d67b4a243e41d67567f  libseams.tar.gz" | sha256sum -c
+          curl -fsSL -o libseams.tar.gz -L https://github.com/d-SEAMS/seams-core/releases/download/v2.19.0/libseams-2.19.0-linux-x86_64.tar.gz
+          echo "2b1553944bf4a594815bd883f302748c106175ba3b3c8daa05bd964817386cc6  libseams.tar.gz" | sha256sum -c
           mkdir -p "$RUNNER_TEMP/seams"
           tar -xzf libseams.tar.gz -C "$RUNNER_TEMP/seams"
-          echo "SEAMS_HOME=$RUNNER_TEMP/seams/libseams-2.14.0" >> "$GITHUB_ENV"
-          echo "$RUNNER_TEMP/seams/libseams-2.14.0/bin" >> "$GITHUB_PATH"
-          echo "LD_LIBRARY_PATH=$RUNNER_TEMP/seams/libseams-2.14.0/lib" >> "$GITHUB_ENV"
+          echo "SEAMS_HOME=$RUNNER_TEMP/seams/libseams-2.19.0" >> "$GITHUB_ENV"
+          echo "$RUNNER_TEMP/seams/libseams-2.19.0/bin" >> "$GITHUB_PATH"
+          echo "LD_LIBRARY_PATH=$RUNNER_TEMP/seams/libseams-2.19.0/lib" >> "$GITHUB_ENV"
       - name: Example packages
         run: |
           uv venv "$RUNNER_TEMP/py"
@@ -80,7 +80,7 @@ jobs:
         run: |
           git init "$RUNNER_TEMP/Dseams.jl"
           git -C "$RUNNER_TEMP/Dseams.jl" remote add origin https://github.com/d-SEAMS/Dseams.jl
-          git -C "$RUNNER_TEMP/Dseams.jl" fetch --depth 1 origin 193ac43d48f2bf951385e4db647e4673831661bf
+          git -C "$RUNNER_TEMP/Dseams.jl" fetch --depth 1 origin 23dad764fcb8bae30fb878df4fbb8d9b1fe5713b
           git -C "$RUNNER_TEMP/Dseams.jl" checkout FETCH_HEAD
           julia --project="$RUNNER_TEMP/Dseams.jl" "$RUNNER_TEMP/Dseams.jl/dev/develop_jll.jl"
           echo "DSEAMS_JL=$RUNNER_TEMP/Dseams.jl" >> "$GITHUB_ENV"

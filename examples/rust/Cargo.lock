@@ -4,18 +4,18 @@ version = 4
 
 [[package]]
 name = "dseams"
-version = "2.14.0"
+version = "2.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "02ac7c24fb22a8b53be584411a05758f41367745120b0bb712916ea3a3f7729e"
+checksum = "ab999828240bffe021fd2f4645d1ee79b0c82a22307a6fc14566a998a992631d"
 dependencies = [
  "dseams-sys",
 ]
 
 [[package]]
 name = "dseams-sys"
-version = "2.14.0"
+version = "2.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "23b471e463337a3428b4210f556b21fbcfd5c71b3b82b945700199627914b73b"
+checksum = "3b4a3410b657741744622d5ff22435d18441c07a35b2bb410d31b4dc51b6d0e7"
 dependencies = [
  "pkg-config",
 ]

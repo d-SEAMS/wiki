@@ -4,7 +4,7 @@ Fences under docs/ in python, bash, julia, or rust are examples. Each one
 starts with `# example` or `// example`. The process fails if a fence of
 those languages has no marker, or if an example exits non-zero.
 
-SEAMS_HOME is the extracted libseams 2.14.0 tree (bin/seams, lib/, include/).
+SEAMS_HOME is the extracted libseams 2.19.0 tree (bin/seams, lib/, include/).
 DSEAMS_JL is a Dseams.jl checkout prepared with dev/develop_jll.jl.
 """
 
@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -44,6 +45,7 @@ def environment(home: Path) -> dict[str, str]:
     env["SEAMS_HOME"] = str(home)
     env["SEAMS_LIBDIR"] = lib
     env["SEAMS_INCLUDE"] = str(home / "include")
+    env["SEAMS_LIB"] = str(home / "lib" / "libseams.so")
     env["SEAMS_LANG_LIB"] = str(home / "lib" / "libseams_lang.so")
     env["LD_LIBRARY_PATH"] = lib + (
         ":" + env["LD_LIBRARY_PATH"] if env.get("LD_LIBRARY_PATH") else ""
@@ -90,37 +92,33 @@ def main() -> int:
     julia_project = os.environ.get("DSEAMS_JL", "")
     for path, lang, body in examples():
         print(f"\n== {path.relative_to(ROOT)} ({lang})", flush=True)
-        if lang == "python":
-            script = Path(tempfile.mkstemp(suffix=".py")[1])
+        with tempfile.TemporaryDirectory(prefix="wiki-example-") as directory:
+            work = Path(directory)
+            if lang == "rust":
+                (work / "src").mkdir()
+                (work / "src" / "main.rs").write_text(body, encoding="utf-8")
+                cargo = ROOT / "examples" / "rust"
+                for name in ("Cargo.toml", "Cargo.lock"):
+                    shutil.copyfile(cargo / name, work / name)
+                run(
+                    ["cargo", "run", "--locked", "--quiet", "--manifest-path", str(work / "Cargo.toml")],
+                    env,
+                )
+                continue
+
+            if lang == "python":
+                command, suffix = [sys.executable], ".py"
+            elif lang == "bash":
+                command, suffix = ["bash"], ".sh"
+            elif lang == "julia":
+                if not julia_project:
+                    sys.exit("DSEAMS_JL is not set")
+                command, suffix = ["julia", f"--project={julia_project}"], ".jl"
+            else:
+                sys.exit(lang)
+            script = work / ("example" + suffix)
             script.write_text(body, encoding="utf-8")
-            run([sys.executable, str(script)], env)
-        elif lang == "bash":
-            script = Path(tempfile.mkstemp(suffix=".sh")[1])
-            script.write_text(body, encoding="utf-8")
-            run(["bash", str(script)], env)
-        elif lang == "julia":
-            if not julia_project:
-                sys.exit("DSEAMS_JL is not set")
-            script = Path(tempfile.mkstemp(suffix=".jl")[1])
-            script.write_text(body, encoding="utf-8")
-            run(["julia", f"--project={julia_project}", str(script)], env)
-        elif lang == "rust":
-            work = Path(tempfile.mkdtemp())
-            (work / "src").mkdir()
-            (work / "src" / "main.rs").write_text(body, encoding="utf-8")
-            cargo = ROOT / "examples" / "rust"
-            (work / "Cargo.toml").write_text(
-                (cargo / "Cargo.toml").read_text(encoding="utf-8"), encoding="utf-8"
-            )
-            lock = cargo / "Cargo.lock"
-            if lock.is_file():
-                (work / "Cargo.lock").write_text(lock.read_text(encoding="utf-8"), encoding="utf-8")
-            run(
-                ["cargo", "run", "--quiet", "--manifest-path", str(work / "Cargo.toml")],
-                env,
-            )
-        else:
-            sys.exit(lang)
+            run([*command, str(script)], env)
     print(f"\n{len(examples())} examples passed")
     return 0
 

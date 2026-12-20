@@ -8,7 +8,7 @@ setting on first use.
 
 ## Check the engine
 
-The d-SEAMS 2.19 source build enables [rgsafemath](https://rgsafemath.rgoswami.me/)
+The [d-SEAMS 2.19.0 release](https://github.com/d-SEAMS/seams-core/releases/tag/v2.19.0) enables [rgsafemath](https://rgsafemath.rgoswami.me/)
 by default. Its Meson fallback pins 0.9.0. Run `seams --features` to check
 the executable. For a system library, `pkg-config --variable=rgsafemath_version seams`
 reports the version or `disabled`. A wheel can carry a different engine
@@ -44,7 +44,9 @@ the entire printed census against that reference in separate processes.
 # example
 set -euo pipefail
 export DSEAMS_NO_CITE=1
-seams --features
+features=$(seams --features)
+printf '%s\n' "$features"
+grep -Fxq 'rgsafemath version: 0.9.0' <<< "$features"
 ice=examples/inputs/ice1h.lammpstrj
 census() {
     seams chill-plus "$ice" --type 1 --cutoff 3.5
@@ -53,8 +55,12 @@ reference=$(SEAMS_PRODUCT=fp64 SEAMS_SUM=left census)
 printf '%s\n' "$reference"
 grep -q 'hexagonal 128' <<< "$reference"
 compensated=$(SEAMS_PRODUCT=dot2 SEAMS_SUM=neumaier census)
+reproducible=$(SEAMS_PRODUCT=repro SEAMS_SUM=repro census)
+sliced=$(SEAMS_PRODUCT=ozaki-i SEAMS_SUM=pairwise census)
 modular=$(SEAMS_PRODUCT=ozaki-ii SEAMS_SUM=repro census)
 test "$reference" = "$compensated"
+test "$reference" = "$reproducible"
+test "$reference" = "$sliced"
 test "$reference" = "$modular"
 ```
 
