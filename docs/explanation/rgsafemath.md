@@ -87,8 +87,17 @@ Zen 5 core, CHILL+ Dot2 took 11.56 ms in the control, 9.98 ms with
 faster than 0.9.0 for FP64, Dot2 and Ozaki-I. Ozaki-II was faster
 with 0.9.0 at both thread counts.
 
-The CLI and six bindings agreed on the ordered CHILL+ labels of
-all 4,096 oxygens in each of three frames, for all five products.
+### Do the labels depend on the reduction?
+
+The archived binding runs used `SEAMS_SUM=repro`. A separate
+[check of all twenty combinations](https://github.com/d-SEAMS/dseams2_repro/blob/53cc12a51a0756aeda0f6c15216cdfeae0cbfe33/README.org#L131-L149)
+compares five products and four sums with that reference. The CLI and
+all six bindings agreed on the ordered CHILL+ labels of all 4,096
+oxygens in each of three frames. PLUMED matched its own reference on
+its separate fixture. To inspect a particular setting in a new run,
+look up `sum_checks.dot2.neumaier.published_chill_plus.frame_sha256`
+in the binding report for the Dot2 product and Neumaier sum.
+
 The [cancellation tests](https://github.com/d-SEAMS/dseams2_repro/blob/v2.10.0/results/reference/zen5-rgsafemath-v090/repro_stress.csv)
 check a different property. In two sums with large cancelling terms,
 both rgsafemath versions recovered the residuals of `8.192e-9` and
@@ -104,6 +113,18 @@ For example, Dot2 took 17.48 ms at `c8bfae8b8` and 6.19 ms at
 revisions. All four comparable products agreed on the labels for
 315,659 particle observations. Four-neighbour search took 33.84 ms
 against 31.20 ms at the baseline. Measure the stages your analysis uses.
+
+## Checking nearly planar rings
+
+A small out-of-plane displacement can disappear when the shape
+calculation subtracts two nearly equal squared lengths. In 2.19.0 a
+regular hexagon of radius 2.75 gave the same shape measure for
+alternating heights of `±1e-8` and `±1e-10`. If the difference matters
+to your analysis, use an engine with the
+[direct residual calculation](https://github.com/d-SEAMS/seams-core/commit/2c3d1922a3dec075843724eaea1624a29475da42).
+For radius `r` and small alternating heights `±h`, the reference value
+is `100 h² / (r² + h²)`. Changing the product alone cannot recover
+a residual lost in the subtraction.
 
 ## Recomputing built-in C SOAP spectra from 2.19.0
 
