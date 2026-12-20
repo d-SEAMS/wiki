@@ -74,3 +74,25 @@ The engine also uses the library for compensated ring weights and scaled
 lengths in absolute orientation. The [engine book](https://docs.dseams.info/)
 describes the build settings and the [rgsafemath book](https://rgsafemath.rgoswami.me/)
 gives the error bounds for individual kernels.
+
+## Interpreting the timings
+
+The [paired 2.19.0 measurements](https://github.com/d-SEAMS/dseams2_repro/blob/dc8bd1600883b5c37f2c71fc9a421718ffd00a1c/results/reference/zen5-rgsafemath-v090/paired/README.org)
+compare two engine revisions at each product setting on one Zen 5 core.
+For example, Dot2 took 17.48 ms at `c8bfae8b8` and 6.19 ms at
+`v2.19.0` for the same CHILL+ workload. FP64 took 5.15 ms at
+`v2.19.0`. The 2.82× speedup compares Dot2 with itself across
+revisions. All four comparable products agreed on the labels for
+315,659 particle observations. Four-neighbour search took 33.84 ms
+against 31.20 ms at the baseline. Measure the stages your analysis uses.
+
+## Recomputing built-in C SOAP spectra from 2.19.0
+
+If you called `seams_soap_spectrum` with the built-in C implementation
+in 2.19.0, recompute your spectra with an engine that includes the
+[radial pair correction](https://github.com/d-SEAMS/seams-core/commit/8bea7f7b50518193bc94e6595d94c82191becf88).
+That release ignores the requested Gaussian width and copies the start
+of the full square into the packed output. For two radial functions
+it returns pair (1,0) in place of (1,1). Changing the arithmetic
+settings cannot correct the radial pairs. Python and Lua use the full
+square. The optional rgdesc backend computes its own spectra.
