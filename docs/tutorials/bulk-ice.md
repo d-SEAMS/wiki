@@ -152,22 +152,23 @@ Run the blocks from the repository root.
     ```bash
     # example
     set -euo pipefail
-    seams chill-plus examples/inputs/ice1h.lammpstrj --type 1 --cutoff 3.5 | tee /tmp/ih.txt
-    grep -q "hexagonal 128" /tmp/ih.txt
-    seams cages examples/inputs/ice1h.lammpstrj --type 1 --cutoff 3.5 | tee /tmp/ih-cages.txt
-    grep -q "hexagonal 128" /tmp/ih-cages.txt
-    seams chill-plus examples/inputs/ice_ic.lammpstrj --type 1 --cutoff 3.5 | tee /tmp/ic.txt
-    grep -q "cubic 64" /tmp/ic.txt
-    seams cages examples/inputs/genice_sI.lammpstrj --type 1 --graph cutoff --signature 512+51262 --cage-edge none | tee /tmp/si.txt
-    grep -q "signature 5:12 cages 2 atoms 40" /tmp/si.txt
-    grep -q "signature 5:12,6:2 cages 6 atoms 46" /tmp/si.txt
-    seams cages examples/inputs/genice_sII.lammpstrj --type 1 --graph cutoff --signature 512+51264 --cage-edge none | tee /tmp/sii.txt
-    grep -q "signature 5:12 cages 16 atoms 136" /tmp/sii.txt
-    grep -q "signature 5:12,6:4 cages 8 atoms 128" /tmp/sii.txt
-    seams cages examples/inputs/genice_sH.lammpstrj --type 1 --graph cutoff --signature 512+sh+51268 --cage-edge none | tee /tmp/sh.txt
-    grep -q "signature 5:12 cages 12 atoms 136" /tmp/sh.txt
-    grep -q "signature 4:3,5:6,6:3 cages 8 atoms 112" /tmp/sh.txt
-    grep -q "signature 5:12,6:8 cages 4 atoms 120" /tmp/sh.txt
+    mkdir -p examples/output
+    seams chill-plus examples/inputs/ice1h.lammpstrj --type 1 --cutoff 3.5 | tee examples/output/ih.txt
+    grep -q "hexagonal 128" examples/output/ih.txt
+    seams cages examples/inputs/ice1h.lammpstrj --type 1 --cutoff 3.5 | tee examples/output/ih-cages.txt
+    grep -q "hexagonal 128" examples/output/ih-cages.txt
+    seams chill-plus examples/inputs/ice_ic.lammpstrj --type 1 --cutoff 3.5 | tee examples/output/ic.txt
+    grep -q "cubic 64" examples/output/ic.txt
+    seams cages examples/inputs/genice_sI.lammpstrj --type 1 --graph cutoff --signature 512+51262 --cage-edge none | tee examples/output/si.txt
+    grep -q "signature 5:12 cages 2 atoms 40" examples/output/si.txt
+    grep -q "signature 5:12,6:2 cages 6 atoms 46" examples/output/si.txt
+    seams cages examples/inputs/genice_sII.lammpstrj --type 1 --graph cutoff --signature 512+51264 --cage-edge none | tee examples/output/sii.txt
+    grep -q "signature 5:12 cages 16 atoms 136" examples/output/sii.txt
+    grep -q "signature 5:12,6:4 cages 8 atoms 128" examples/output/sii.txt
+    seams cages examples/inputs/genice_sH.lammpstrj --type 1 --graph cutoff --signature 512+sh+51268 --cage-edge none | tee examples/output/sh.txt
+    grep -q "signature 5:12 cages 12 atoms 136" examples/output/sh.txt
+    grep -q "signature 4:3,5:6,6:3 cages 8 atoms 112" examples/output/sh.txt
+    grep -q "signature 5:12,6:8 cages 4 atoms 120" examples/output/sh.txt
     ```
 
 ![Seeded cage membership of the two bulk cells](../images/figures/bulk-cages.png)

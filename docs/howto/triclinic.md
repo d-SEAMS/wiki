@@ -29,12 +29,13 @@ A hydrate cell is often triclinic. Distances, rings, and cages use the full cell
     ```bash
     # example
     set -euo pipefail
-    seams read examples/inputs/genice_sH.lammpstrj --type 1 | tee /tmp/sh-box.txt
-    grep -q "xy -6.21061" /tmp/sh-box.txt
-    seams cages examples/inputs/genice_sH.lammpstrj --type 1 --graph cutoff --signature 512+sh+51268 --cage-edge none | tee /tmp/sh-cages.txt
-    grep -q "signature 5:12 cages 12 atoms 136" /tmp/sh-cages.txt
-    grep -q "signature 4:3,5:6,6:3 cages 8 atoms 112" /tmp/sh-cages.txt
-    grep -q "signature 5:12,6:8 cages 4 atoms 120" /tmp/sh-cages.txt
+    mkdir -p examples/output
+    seams read examples/inputs/genice_sH.lammpstrj --type 1 | tee examples/output/sh-box.txt
+    grep -q "xy -6.21061" examples/output/sh-box.txt
+    seams cages examples/inputs/genice_sH.lammpstrj --type 1 --graph cutoff --signature 512+sh+51268 --cage-edge none | tee examples/output/sh-cages.txt
+    grep -q "signature 5:12 cages 12 atoms 136" examples/output/sh-cages.txt
+    grep -q "signature 4:3,5:6,6:3 cages 8 atoms 112" examples/output/sh-cages.txt
+    grep -q "signature 5:12,6:8 cages 4 atoms 120" examples/output/sh-cages.txt
     ```
 
 The nine box numbers are the origin, the three lengths, and the three tilts `xy`, `xz`, `yz`. An orthorhombic frame reports the three lengths only. The sH frame reports all nine, and index 6 is `xy`.

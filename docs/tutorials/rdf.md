@@ -98,8 +98,9 @@ The in-plane histogram is the same idea after the coordinates are projected onto
     ```bash
     # example
     set -euo pipefail
-    seams rdf examples/inputs/ice1h.lammpstrj --pair-types 1,1 --cutoff 6 --bins 60 | tee /tmp/rdf.txt
-    grep -q "2.75" /tmp/rdf.txt
+    mkdir -p examples/output
+    seams rdf examples/inputs/ice1h.lammpstrj --pair-types 1,1 --cutoff 6 --bins 60 | tee examples/output/rdf.txt
+    grep -q "2.75" examples/output/rdf.txt
     ```
 
 ![Partial RDF of ice Ih](../images/figures/rdf.png)

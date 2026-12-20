@@ -91,11 +91,12 @@ A nucleus is the largest cluster of ice-like molecules, and the thing you track 
     ```bash
     # example
     set -euo pipefail
-    seams steinhardt examples/inputs/nucleation_three.lammpstrj --type 1 --frame 1 --last 3 --l 6 | tee /tmp/nuc-q.txt
-    grep -q "q6bar 0.26063" /tmp/nuc-q.txt
-    seams cages examples/inputs/nucleation_three.lammpstrj --type 1 --frame 1 --last 3 | tee /tmp/nuc-cages.txt
-    seams cluster examples/inputs/nucleation_three.lammpstrj --type 1 --frame 1 | tee /tmp/nuc-all.txt
-    grep -q "largest 4095" /tmp/nuc-all.txt
+    mkdir -p examples/output
+    seams steinhardt examples/inputs/nucleation_three.lammpstrj --type 1 --frame 1 --last 3 --l 6 | tee examples/output/nuc-q.txt
+    grep -q "q6bar 0.26063" examples/output/nuc-q.txt
+    seams cages examples/inputs/nucleation_three.lammpstrj --type 1 --frame 1 --last 3 | tee examples/output/nuc-cages.txt
+    seams cluster examples/inputs/nucleation_three.lammpstrj --type 1 --frame 1 | tee examples/output/nuc-all.txt
+    grep -q "largest 4095" examples/output/nuc-all.txt
     ```
 
 ![Cage population and the largest cluster](../images/figures/nucleation.png)

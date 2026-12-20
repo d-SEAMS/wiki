@@ -19,6 +19,7 @@ This repository has no `vX.Y.Z` release tag yet. The notes below summarize `main
 
 ### Fixed
 
+- Shell examples keep their results under `examples/output` so separate checkouts can run without overwriting each other's files.
 - The interface profile and gallery read per-atom labels from `Frame.ice_labels` and convert positions to an array for plotting.
 - Fingerprint `--library` accepts one file and the earlier comma-separated list, and each library is read at the hop count it was built with.
 - Lua cages pass type 2 through on the nucleation dump.

@@ -95,13 +95,14 @@ The crystal is `examples/inputs/ice1h.lammpstrj`. The disordered frame is `examp
     ```bash
     # example
     set -euo pipefail
-    seams chill-plus examples/inputs/ice1h.lammpstrj --type 1 --cutoff 3.5 | tee /tmp/chill-ih.txt
-    grep -q "hexagonal 128" /tmp/chill-ih.txt
-    seams steinhardt examples/inputs/ice1h.lammpstrj --type 1 --cutoff 3.5 --l 6 | tee /tmp/q6.txt
-    grep -q "q6 0.625855" /tmp/q6.txt
-    seams chill-plus examples/inputs/exampleTraj.lammpstrj --type 2 --cutoff 3.5 | tee /tmp/chill-mix.txt
-    grep -q "interClathrate 9" /tmp/chill-mix.txt
-    grep -q "water 241" /tmp/chill-mix.txt
+    mkdir -p examples/output
+    seams chill-plus examples/inputs/ice1h.lammpstrj --type 1 --cutoff 3.5 | tee examples/output/chill-ih.txt
+    grep -q "hexagonal 128" examples/output/chill-ih.txt
+    seams steinhardt examples/inputs/ice1h.lammpstrj --type 1 --cutoff 3.5 --l 6 | tee examples/output/q6.txt
+    grep -q "q6 0.625855" examples/output/q6.txt
+    seams chill-plus examples/inputs/exampleTraj.lammpstrj --type 2 --cutoff 3.5 | tee examples/output/chill-mix.txt
+    grep -q "interClathrate 9" examples/output/chill-mix.txt
+    grep -q "water 241" examples/output/chill-mix.txt
     ```
 
 ![q6 of ice Ih and of the mixed frame](../images/figures/q6.png)

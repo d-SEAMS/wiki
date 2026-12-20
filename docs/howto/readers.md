@@ -30,12 +30,13 @@ The cell is part of the configuration. A LAMMPS dump carries the box on every fr
     ```bash
     # example
     set -euo pipefail
-    seams chill-plus examples/inputs/ice1h.lammpstrj --type 1 --cutoff 3.5 | tee /tmp/read-dump.txt
-    grep -q "hexagonal 128" /tmp/read-dump.txt
-    seams chill-plus examples/inputs/ice1h.xyz --type 1 --cutoff 3.5 | tee /tmp/read-xyz.txt
-    grep -q "hexagonal 12" /tmp/read-xyz.txt
-    grep -q "interfacial 4" /tmp/read-xyz.txt
-    grep -q "water 112" /tmp/read-xyz.txt
+    mkdir -p examples/output
+    seams chill-plus examples/inputs/ice1h.lammpstrj --type 1 --cutoff 3.5 | tee examples/output/read-dump.txt
+    grep -q "hexagonal 128" examples/output/read-dump.txt
+    seams chill-plus examples/inputs/ice1h.xyz --type 1 --cutoff 3.5 | tee examples/output/read-xyz.txt
+    grep -q "hexagonal 12" examples/output/read-xyz.txt
+    grep -q "interfacial 4" examples/output/read-xyz.txt
+    grep -q "water 112" examples/output/read-xyz.txt
     ```
 
 The dump and the XYZ hold the same 128 oxygens. Only the dump is a crystal under CHILL+.

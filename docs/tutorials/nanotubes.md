@@ -70,9 +70,10 @@ The input `examples/inputs/nanotube.lammpstrj` is eight squares of side 2.75 ang
     ```bash
     # example
     set -euo pipefail
-    seams prisms examples/inputs/nanotube.lammpstrj --type 1 --cutoff 3.5 | tee /tmp/prisms.txt
-    grep -q "size 4 perfect 5 imperfect 0" /tmp/prisms.txt
-    grep -q "perfect 5 imperfect 0" /tmp/prisms.txt
+    mkdir -p examples/output
+    seams prisms examples/inputs/nanotube.lammpstrj --type 1 --cutoff 3.5 | tee examples/output/prisms.txt
+    grep -q "size 4 perfect 5 imperfect 0" examples/output/prisms.txt
+    grep -q "perfect 5 imperfect 0" examples/output/prisms.txt
     ```
 
 ![Perfect prisms in the stacked squares](../images/figures/prisms.png)

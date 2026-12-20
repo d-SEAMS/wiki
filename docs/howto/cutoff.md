@@ -42,12 +42,13 @@ Ice Ih at 1 bar has an oxygen-oxygen contact near 2.75 angstrom. 3.5 angstrom si
     ```bash
     # example
     set -euo pipefail
-    seams chill-plus examples/inputs/ice1h.lammpstrj --type 1 --cutoff 2.5 | tee /tmp/cut-25.txt
-    grep -q "water 128" /tmp/cut-25.txt
-    seams chill-plus examples/inputs/ice1h.lammpstrj --type 1 --cutoff 3.5 | tee /tmp/cut-35.txt
-    grep -q "hexagonal 128" /tmp/cut-35.txt
-    seams chill-plus examples/inputs/ice1h.lammpstrj --type 1 --cutoff 5.0 | tee /tmp/cut-50.txt
-    grep -q "water 128" /tmp/cut-50.txt
+    mkdir -p examples/output
+    seams chill-plus examples/inputs/ice1h.lammpstrj --type 1 --cutoff 2.5 | tee examples/output/cut-25.txt
+    grep -q "water 128" examples/output/cut-25.txt
+    seams chill-plus examples/inputs/ice1h.lammpstrj --type 1 --cutoff 3.5 | tee examples/output/cut-35.txt
+    grep -q "hexagonal 128" examples/output/cut-35.txt
+    seams chill-plus examples/inputs/ice1h.lammpstrj --type 1 --cutoff 5.0 | tee examples/output/cut-50.txt
+    grep -q "water 128" examples/output/cut-50.txt
     ```
 
 ![CHILL+ populations of ice Ih against the neighbour cutoff](../images/figures/cutoff.png)

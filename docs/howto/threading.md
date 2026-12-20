@@ -7,9 +7,10 @@ The file is `examples/inputs/nucleation_three.lammpstrj`, three frames of 4096 s
 ```bash
 # example
 set -euo pipefail
-seams chill-plus examples/inputs/nucleation_three.lammpstrj --type 1 --frame 1 --last 3 --jobs 1 > /tmp/jobs1.txt
-seams chill-plus examples/inputs/nucleation_three.lammpstrj --type 1 --frame 1 --last 3 --jobs 2 > /tmp/jobs2.txt
-diff -u /tmp/jobs1.txt /tmp/jobs2.txt
+mkdir -p examples/output
+seams chill-plus examples/inputs/nucleation_three.lammpstrj --type 1 --frame 1 --last 3 --jobs 1 > examples/output/jobs1.txt
+seams chill-plus examples/inputs/nucleation_three.lammpstrj --type 1 --frame 1 --last 3 --jobs 2 > examples/output/jobs2.txt
+diff -u examples/output/jobs1.txt examples/output/jobs2.txt
 ```
 
 `diff` exits non-zero when the files differ, so this block fails if the two worker counts disagree. The default follows the machine.

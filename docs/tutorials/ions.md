@@ -31,11 +31,12 @@ An ion is not a vertex of the hydrogen-bond network. The cage assignment runs on
     ```bash
     # example
     set -euo pipefail
-    seams ions examples/inputs/nacl_front.lammpstrj --type 1 --ion-types 3,4 --ion-cutoff 3.5 --complete | tee /tmp/ions.txt
-    grep -q "ions 9" /tmp/ions.txt
-    grep -q "in-ice 1" /tmp/ions.txt
-    grep -q "front 0" /tmp/ions.txt
-    grep -q "liquid 8" /tmp/ions.txt
+    mkdir -p examples/output
+    seams ions examples/inputs/nacl_front.lammpstrj --type 1 --ion-types 3,4 --ion-cutoff 3.5 --complete | tee examples/output/ions.txt
+    grep -q "ions 9" examples/output/ions.txt
+    grep -q "in-ice 1" examples/output/ions.txt
+    grep -q "front 0" examples/output/ions.txt
+    grep -q "liquid 8" examples/output/ions.txt
     ```
 
 ![Ion classes against the cage assignment](../images/figures/ions.png)

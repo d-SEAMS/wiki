@@ -54,26 +54,27 @@ The flag list is the [seams CLI reference](https://docs.dseams.info/reference/cl
     ```bash
     # example
     set -euo pipefail
-    seams fingerprint examples/inputs/ice1h.lammpstrj --type 1 --cutoff 3.5 --hops 2 | tee /tmp/fp-ih2.txt
-    grep -q "key 9c7d00bca584a8ba" /tmp/fp-ih2.txt
-    grep -q "method wl" /tmp/fp-ih2.txt
-    grep -q "graph cutoff" /tmp/fp-ih2.txt
-    grep -q "rings 3:0 4:0 5:0 6:256" /tmp/fp-ih2.txt
-    seams fingerprint examples/inputs/ice1h.lammpstrj --type 1 --cutoff 3.5 --hops 2 --graph seeded | tee /tmp/fp-seeded.txt
-    grep -q "graph cutoff" /tmp/fp-seeded.txt
-    grep -q "key 9c7d00bca584a8ba" /tmp/fp-seeded.txt
-    seams fingerprint examples/inputs/ice_ic.lammpstrj --type 1 --cutoff 3.5 --hops 2 | tee /tmp/fp-ic2.txt
-    grep -q "key c8403f0bccb2e1d0" /tmp/fp-ic2.txt
-    seams fingerprint examples/inputs/ice1h.lammpstrj --type 1 --cutoff 3.5 --hops 3 --emit-library Ih > /tmp/ih3.keys
-    seams fingerprint examples/inputs/ice1h.lammpstrj --type 1 --cutoff 3.5 --hops 2 --emit-library Ih > /tmp/ih2.keys
-    seams fingerprint examples/inputs/ice1h.lammpstrj --type 1 --cutoff 3.5 --hops 3 --library /tmp/ih3.keys,/tmp/ih2.keys | tee /tmp/fp-ih-named.txt
-    grep -q "matched 128" /tmp/fp-ih-named.txt
-    grep -q "depth 3=128" /tmp/fp-ih-named.txt
-    seams fingerprint examples/inputs/ice_ic.lammpstrj --type 1 --cutoff 3.5 --hops 3 --library /tmp/ih3.keys,/tmp/ih2.keys | tee /tmp/fp-ic-named.txt
-    grep -q "matched 64" /tmp/fp-ic-named.txt
-    grep -q "depth 2=64" /tmp/fp-ic-named.txt
-    seams fingerprint examples/inputs/ice1h.lammpstrj --type 1 --cutoff 3.5 --hops 2 --by-atom | tee /tmp/fp-atom.txt
-    grep -q "atom 0 species 1 coord 4 homopolar 4 rings 6:12" /tmp/fp-atom.txt
+    mkdir -p examples/output
+    seams fingerprint examples/inputs/ice1h.lammpstrj --type 1 --cutoff 3.5 --hops 2 | tee examples/output/fp-ih2.txt
+    grep -q "key 9c7d00bca584a8ba" examples/output/fp-ih2.txt
+    grep -q "method wl" examples/output/fp-ih2.txt
+    grep -q "graph cutoff" examples/output/fp-ih2.txt
+    grep -q "rings 3:0 4:0 5:0 6:256" examples/output/fp-ih2.txt
+    seams fingerprint examples/inputs/ice1h.lammpstrj --type 1 --cutoff 3.5 --hops 2 --graph seeded | tee examples/output/fp-seeded.txt
+    grep -q "graph cutoff" examples/output/fp-seeded.txt
+    grep -q "key 9c7d00bca584a8ba" examples/output/fp-seeded.txt
+    seams fingerprint examples/inputs/ice_ic.lammpstrj --type 1 --cutoff 3.5 --hops 2 | tee examples/output/fp-ic2.txt
+    grep -q "key c8403f0bccb2e1d0" examples/output/fp-ic2.txt
+    seams fingerprint examples/inputs/ice1h.lammpstrj --type 1 --cutoff 3.5 --hops 3 --emit-library Ih > examples/output/ih3.keys
+    seams fingerprint examples/inputs/ice1h.lammpstrj --type 1 --cutoff 3.5 --hops 2 --emit-library Ih > examples/output/ih2.keys
+    seams fingerprint examples/inputs/ice1h.lammpstrj --type 1 --cutoff 3.5 --hops 3 --library examples/output/ih3.keys,examples/output/ih2.keys | tee examples/output/fp-ih-named.txt
+    grep -q "matched 128" examples/output/fp-ih-named.txt
+    grep -q "depth 3=128" examples/output/fp-ih-named.txt
+    seams fingerprint examples/inputs/ice_ic.lammpstrj --type 1 --cutoff 3.5 --hops 3 --library examples/output/ih3.keys,examples/output/ih2.keys | tee examples/output/fp-ic-named.txt
+    grep -q "matched 64" examples/output/fp-ic-named.txt
+    grep -q "depth 2=64" examples/output/fp-ic-named.txt
+    seams fingerprint examples/inputs/ice1h.lammpstrj --type 1 --cutoff 3.5 --hops 2 --by-atom | tee examples/output/fp-atom.txt
+    grep -q "atom 0 species 1 coord 4 homopolar 4 rings 6:12" examples/output/fp-atom.txt
     ```
 
 ![Molecules named by the deepest ice Ih library](../images/figures/fingerprint.png)

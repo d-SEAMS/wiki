@@ -87,13 +87,14 @@ The frame is `examples/inputs/interface_f0.lammpstrj`: 864 oxygens in a box abou
     ```bash
     # example
     set -euo pipefail
-    seams chill-plus examples/inputs/interface_f0.lammpstrj --type 1 --cutoff 3.5 --layers --axis 2 | tee /tmp/interface.txt
-    grep -q "hexagonal 352" /tmp/interface.txt
-    grep -q "water 434" /tmp/interface.txt
-    grep -q "stack HHHHHHHH....C." /tmp/interface.txt
-    seams chill-plus examples/inputs/interface_f0.lammpstrj --type 1 --cutoff 3.5 --tum-layers | tee /tmp/interface-tum.txt
-    grep -q "tum-stack HHHHHHH......." /tmp/interface-tum.txt
-    grep -q "tum-phi-c 0" /tmp/interface-tum.txt
+    mkdir -p examples/output
+    seams chill-plus examples/inputs/interface_f0.lammpstrj --type 1 --cutoff 3.5 --layers --axis 2 | tee examples/output/interface.txt
+    grep -q "hexagonal 352" examples/output/interface.txt
+    grep -q "water 434" examples/output/interface.txt
+    grep -q "stack HHHHHHHH....C." examples/output/interface.txt
+    seams chill-plus examples/inputs/interface_f0.lammpstrj --type 1 --cutoff 3.5 --tum-layers | tee examples/output/interface-tum.txt
+    grep -q "tum-stack HHHHHHH......." examples/output/interface-tum.txt
+    grep -q "tum-phi-c 0" examples/output/interface-tum.txt
     ```
 
 ![Ice fraction along the interface normal](../images/figures/interface.png)

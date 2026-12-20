@@ -70,9 +70,10 @@ A flat sheet of water is a two-dimensional network. The ice is the primitive rin
     ```bash
     # example
     set -euo pipefail
-    seams rings examples/inputs/monolayer.lammpstrj --type 1 --cutoff 3.5 --max-ring 6 | tee /tmp/sheet.txt
-    grep -q "rings 64" /tmp/sheet.txt
-    grep -q "^4 64$" /tmp/sheet.txt
+    mkdir -p examples/output
+    seams rings examples/inputs/monolayer.lammpstrj --type 1 --cutoff 3.5 --max-ring 6 | tee examples/output/sheet.txt
+    grep -q "rings 64" examples/output/sheet.txt
+    grep -q "^4 64$" examples/output/sheet.txt
     ```
 
 ![Four-membered rings of the square sheet](../images/figures/monolayer-rings.png)

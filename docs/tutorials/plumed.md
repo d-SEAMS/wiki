@@ -55,12 +55,13 @@ On `examples/inputs/ice1h.lammpstrj` every oxygen is in a hexagonal cage and in 
     ```bash
     # example
     set -euo pipefail
-    seams cages examples/inputs/ice1h.lammpstrj --type 1 --cutoff 3.5 | tee /tmp/plumed-cages.txt
-    grep -q "hexagonal 128" /tmp/plumed-cages.txt
-    seams rings examples/inputs/ice1h.lammpstrj --type 1 --cutoff 3.5 --max-ring 6 | tee /tmp/plumed-rings.txt
-    grep -q "^6 256$" /tmp/plumed-rings.txt
-    seams chill-plus examples/inputs/ice1h.lammpstrj --type 1 --cutoff 3.5 | tee /tmp/plumed-chill.txt
-    grep -q "hexagonal 128" /tmp/plumed-chill.txt
+    mkdir -p examples/output
+    seams cages examples/inputs/ice1h.lammpstrj --type 1 --cutoff 3.5 | tee examples/output/plumed-cages.txt
+    grep -q "hexagonal 128" examples/output/plumed-cages.txt
+    seams rings examples/inputs/ice1h.lammpstrj --type 1 --cutoff 3.5 --max-ring 6 | tee examples/output/plumed-rings.txt
+    grep -q "^6 256$" examples/output/plumed-rings.txt
+    seams chill-plus examples/inputs/ice1h.lammpstrj --type 1 --cutoff 3.5 | tee examples/output/plumed-chill.txt
+    grep -q "hexagonal 128" examples/output/plumed-chill.txt
     ```
 
 ![Counts the action reports for the ice Ih cell](../images/figures/plumed.png)
