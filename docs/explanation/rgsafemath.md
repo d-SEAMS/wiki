@@ -114,6 +114,32 @@ revisions. All four comparable products agreed on the labels for
 315,659 particle observations. Four-neighbour search took 33.84 ms
 against 31.20 ms at the baseline. Measure the stages your analysis uses.
 
+### What changes for a binding?
+
+The [binding measurements](https://github.com/d-SEAMS/dseams2_repro/blob/7de46c7938834ff6f0b7875058fbc1a07921a670/results/reference/zen5-binding-revisions-219/README.org)
+compare the 2.18.8 and 2.19.0 sources for the engine and each binding
+together. For Julia, the 2.19.0 source is the
+[release commit](https://github.com/d-SEAMS/Dseams.jl/commit/23dad764fcb8bae30fb878df4fbb8d9b1fe5713b).
+Each cell gives the time for 2.18.8 divided by the time for 2.19.0 on
+one Zen 5 core. Both run orders favoured 2.19.0 in each comparison.
+
+| Interface | FP64 | Dot2 | Ozaki-I | Ozaki-II |
+|-----------|-----:|-----:|--------:|---------:|
+| CLI | 1.326 | 1.312 | 2.662 | 1.222 |
+| Fortran | 1.418 | 1.356 | 2.789 | 1.402 |
+| Julia | 1.474 | 1.648 | 2.734 | 1.476 |
+| Lua | 1.031 | 1.044 | 2.122 | 1.370 |
+| Python | 2.400 | 2.301 | 4.034 | 2.064 |
+| R | 1.421 | 1.395 | 2.687 | 1.443 |
+| Rust | 1.413 | 1.455 | 2.875 | 1.413 |
+
+Compare versions within each row. For example, Python took 79.16 ms
+and 19.62 ms for OVITO CHILL+ with Ozaki-I. R timed the same classifier.
+Lua timed published CHILL+, and the CLI included process launch and
+input from two files. Fortran, Julia and Rust timed CHILL. All seven
+also computed published CHILL+ on three common frames outside the timer.
+The ordered labels for those frames matched in all 224 processes.
+
 ## Checking nearly planar rings
 
 A small out-of-plane displacement can disappear when the shape
