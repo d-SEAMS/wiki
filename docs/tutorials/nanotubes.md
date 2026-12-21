@@ -4,13 +4,12 @@ Quasi-one-dimensional ice is a stack of rings. When two rings of the same size s
 
 The input `examples/inputs/nanotube.lammpstrj` is eight squares of side 2.75 angstrom, stacked every 2.80 angstrom: 32 oxygens. The search reports perfect and imperfect prisms of size 3, 4, 5, and 6.
 
-The graph matters at the ends of the tube. The 2.19.0 Python wheel's `prism_counts` uses the frame's bond graph. A 3.5 angstrom cutoff gives seven perfect square prisms. The CLI, Julia and Rust use the mutual four-nearest-neighbour graph and find five. The Python example runs both counts and plots the mutual count. Put the 2.19.0 `seams` executable on `PATH` for the comparison.
+The graph matters at the ends of the tube. `frame.prism_counts()` defaults to the frame's bond graph, where a 3.5 angstrom cutoff gives seven perfect square prisms. In `pydseamslib` 2.19.1, `frame.prism_counts(max_depth=6, graph="mutual")` computes the mutual four-nearest-neighbour count in memory and finds five, matching `seams prisms`, Julia and Rust (2.19.0 wheels only had the bond-graph count). The Python example runs both counts on the same frame and plots the mutual count.
 
 === "Python"
 
     ```python
     # example
-    import subprocess
     from pathlib import Path
 
     from pydseams import read
@@ -23,19 +22,11 @@ The graph matters at the ends of the tube. The 2.19.0 Python wheel's `prism_coun
     assert cutoff == {3: (0, 0), 4: (7, 0), 5: (0, 0), 6: (0, 0)}
     print("cutoff", cutoff)
 
-    rows = subprocess.check_output(
-        ["seams", "prisms", path, "--type", "1", "--cutoff", "3.5"], text=True
-    )
-    by_size = {}
-    for line in rows.splitlines():
-        if line.startswith("size "):
-            _, size, _, perfect, _, imperfect = line.split()
-            by_size[int(size)] = int(perfect)
-            assert int(imperfect) == 0
-    assert by_size[4] == 5
-    assert by_size[3] == by_size[5] == by_size[6] == 0
-    print(rows)
+    mutual = frame.prism_counts(max_depth=6, graph="mutual")
+    assert mutual == {3: (0, 0), 4: (5, 0), 5: (0, 0), 6: (0, 0)}
+    print("mutual", mutual)
 
+    by_size = {size: perfect for size, (perfect, _imperfect) in mutual.items()}
     chart, ax = panel()
     ax.bar(["3", "4", "5", "6"], [by_size[n] for n in (3, 4, 5, 6)], color="#0e4da4")
     ax.set_xlabel("ring size")

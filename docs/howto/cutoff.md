@@ -2,7 +2,7 @@
 
 The cutoff is the neighbour shell, in angstrom. CHILL+, the rings, the cages, and q6 all read that shell. Too short, and a crystal looks like liquid. Too long, and the second neighbour shell floods the first and the labels collapse.
 
-Ice Ih at 1 bar has an oxygen-oxygen contact near 2.75 angstrom. 3.5 angstrom sits past that contact and short of the next shell. The sweep uses the 128-oxygen cell `examples/inputs/ice1h.lammpstrj`. In the 2.19.0 Python wheel each frame caches its neighbour list. Pass the cutoff to `read` to build the list for each shell.
+Ice Ih at 1 bar has an oxygen-oxygen contact near 2.75 angstrom. 3.5 angstrom sits past that contact and short of the next shell. The sweep uses the 128-oxygen cell `examples/inputs/ice1h.lammpstrj`. From `pydseamslib` 2.19.1, assigning `frame.cutoff` clears the cached neighbour list, hydrogen bonds, rings, and cages while keeping the coordinates in memory; 2.19.0 wheels required passing each cutoff to `read`.
 
 === "Python"
 
@@ -14,9 +14,10 @@ Ice Ih at 1 bar has an oxygen-oxygen contact near 2.75 angstrom. 3.5 angstrom si
 
     from examples.render import IH, WATER, panel, save
 
+    frame = read("examples/inputs/ice1h.lammpstrj", atom_type=1)
     rows = []
     for cutoff in (2.5, 3.0, 3.2, 3.5, 4.0, 5.0):
-        frame = read("examples/inputs/ice1h.lammpstrj", atom_type=1, cutoff=cutoff)
+        frame.cutoff = cutoff
         labels = frame.chill_plus()
         rows.append((cutoff, labels["hexagonal"], labels["water"]))
         print(cutoff, labels["hexagonal"], labels["water"])
