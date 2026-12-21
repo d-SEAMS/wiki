@@ -11,7 +11,7 @@ This repository has no `vX.Y.Z` release tag yet. The notes below summarize `main
 
 ### Added
 
-- The arithmetic guide compares the CHILL+ census for five products and four reductions on the 2.19.0 ice Ih example. The runner checks the linked rgsafemath version and uses the same Linux package for the CLI, Julia and Rust.
+- The arithmetic guide compares the CHILL+ census for five products and four reductions on the ice Ih example alongside the archived 2.19.0 benchmark provenance. The runner checks the linked rgsafemath version and uses the same Linux package for the CLI, Julia and Rust.
 - Meerkat adoption statistics page, with a weekly workflow that refreshes the public metrics snapshot.
 - Open Graph, Twitter card, JSON-LD, `robots.txt`, and `llms.txt`.
 - Worked ice-analysis examples, and a Diataxis layout for tutorials, how-to, explanation, and reference.
@@ -21,7 +21,7 @@ This repository has no `vX.Y.Z` release tag yet. The notes below summarize `main
 
 - Shell examples keep their results under `examples/output` so separate checkouts can run without overwriting each other's files.
 - The nanotube example compares the seven square prisms in the cutoff graph with the five in the mutual graph.
-- Prism counts, PLUMED cage membership and triclinic bounds use the Python frame API. The cutoff sweep builds a neighbour list for each radius.
+- Prism counts, PLUMED cage membership and triclinic bounds use the Python frame API. The cutoff sweep updates `Frame.cutoff` in place to invalidate and rebuild the neighbour list for each radius.
 - The interface profile and gallery read per-atom labels from `Frame.ice_labels` and convert positions to an array for plotting.
 - Fingerprint `--library` accepts one file and the earlier comma-separated list, and each library is read at the hop count it was built with.
 - Lua cages pass type 2 through on the nucleation dump.
@@ -29,7 +29,7 @@ This repository has no `vX.Y.Z` release tag yet. The notes below summarize `main
 
 ### Changed
 
-- Python examples use `pydseams.read` from the 2.19.0 wheel and the same engine version as the CLI, Julia and Rust.
+- Worked examples, CI, and the arithmetic guide target `seams-core` 2.19.1 and `pydseamslib==2.19.1` (using `pydseams.read` and the same engine archive as the CLI, Julia, and Rust), covering in-memory mutual prism counts (`Frame.prism_counts(graph="mutual")`), in-place `Frame.cutoff` sweeps, and the 2.19.1 ring-residual and C SOAP fixes.
 - Antics analytics on the published site.
 - Repository links point at the d-SEAMS organisation.
 - Community pages moved out of the main learning path, and the 2020 SQM plan is archived as a course artifact.

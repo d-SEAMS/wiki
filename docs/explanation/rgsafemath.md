@@ -8,11 +8,13 @@ setting on first use.
 
 ## Check the engine
 
-The [d-SEAMS 2.19.0 release](https://github.com/d-SEAMS/seams-core/releases/tag/v2.19.0) enables [rgsafemath](https://rgsafemath.rgoswami.me/)
-by default. Its Meson fallback pins 0.9.0. Run `seams --features` to check
-the executable. For a system library, `pkg-config --variable=rgsafemath_version seams`
-reports the version or `disabled`. A wheel can carry a different engine
-from the one on your shell path.
+d-SEAMS 2.19.0 and later, including the
+[d-SEAMS 2.19.1 release](https://github.com/d-SEAMS/seams-core/releases/tag/v2.19.1),
+enable [rgsafemath](https://rgsafemath.rgoswami.me/) by default. The Meson
+fallback pins 0.9.0. Run `seams --features` to check the executable. For a
+system library, `pkg-config --variable=rgsafemath_version seams` reports
+the version or `disabled`. A wheel can carry a different engine from the
+one on your shell path.
 
 The same settings apply to Python, Julia, Rust, R, Lua and Fortran through
 the shared engine. Installing the standalone Python package alone cannot
@@ -151,7 +153,7 @@ A small out-of-plane displacement can disappear when the shape
 calculation subtracts two nearly equal squared lengths. In 2.19.0 a
 regular hexagon of radius 2.75 gave the same shape measure for
 alternating heights of `±1e-8` and `±1e-10`. If the difference matters
-to your analysis, use an engine with the
+to your analysis, use 2.19.1 or later, which ships the
 [direct residual calculation](https://github.com/d-SEAMS/seams-core/commit/2c3d1922a3dec075843724eaea1624a29475da42).
 For radius `r` and small alternating heights `±h`, the reference value
 is `100 h² / (r² + h²)`. Changing the product alone cannot recover
@@ -160,9 +162,9 @@ a residual lost in the subtraction.
 ## Recomputing built-in C SOAP spectra from 2.19.0
 
 If you called `seams_soap_spectrum` with the built-in C implementation
-in 2.19.0, recompute your spectra with an engine that includes the
+in 2.19.0, recompute your spectra with 2.19.1 or later, which ships the
 [radial pair correction](https://github.com/d-SEAMS/seams-core/commit/8bea7f7b50518193bc94e6595d94c82191becf88).
-That release ignores the requested Gaussian width and copies the start
+2.19.0 ignores the requested Gaussian width and copies the start
 of the full square into the packed output. For two radial functions
 it returns pair (1,0) in place of (1,1). Changing the arithmetic
 settings cannot correct the radial pairs. Python and Lua use the full
