@@ -29,7 +29,8 @@ This repository has no `vX.Y.Z` release tag yet. The notes below summarize `main
 
 ### Changed
 
-- Worked examples, CI, and the arithmetic guide target `seams-core` 2.19.1 and `pydseamslib==2.19.1` (using `pydseams.read` and the same engine archive as the CLI, Julia, and Rust), covering in-memory mutual prism counts (`Frame.prism_counts(graph="mutual")`), in-place `Frame.cutoff` sweeps, and the 2.19.1 ring-residual and C SOAP fixes.
+- The arithmetic guide states that every engine from 2.20.0 on links rgsafemath. The cutoff guide says which pairs a cutoff list holds, and the linkcell page says what the engine uses it for.
+- Worked examples, CI, and the arithmetic guide target `seams-core`, `pydseamslib`, `dseams` and `Dseams.jl` 2.20.0 (using `pydseams.read` and the same engine archive as the CLI, Julia, and Rust), covering in-memory mutual prism counts (`Frame.prism_counts(graph="mutual")`), in-place `Frame.cutoff` sweeps, and the 2.19.1 ring-residual and C SOAP fixes.
 - Antics analytics on the published site.
 - Repository links point at the d-SEAMS organisation.
 - Community pages moved out of the main learning path, and the 2020 SQM plan is archived as a course artifact.

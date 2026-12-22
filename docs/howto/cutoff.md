@@ -56,3 +56,7 @@ Ice Ih at 1 bar has an oxygen-oxygen contact near 2.75 angstrom. 3.5 angstrom si
 At 2.5 angstrom the shell is empty of the contact and every molecule is water. From 3.0 through 4.0 angstrom the cell is entirely hexagonal. At 5.0 angstrom the extra neighbours wash the label out and the cell is water again. 3.5 angstrom is the default the tutorials use.
 
 A confined sheet and a nanotube use the same shell. If the first peak of [g(r)](../tutorials/rdf.md) moves, move the cutoff with it, and check that a known crystal of that phase still classifies cleanly.
+
+## Pairs at the cutoff
+
+Two atoms are neighbours when their nearest images are strictly closer than the cutoff. From 2.20.0 on, a pair within rounding of the cutoff is settled exactly from the coordinates and the box in memory, so the graph does not depend on the box origin, the atom order, or the number of threads. A dump holds rounded coordinates, and a shell of a perfect crystal exactly at the cutoff can end up partly inside. Place the cutoff between two shells.

@@ -5,4 +5,4 @@ edition = "2021"
 publish = false
 
 [dependencies]
-dseams = "=2.19.0"
+dseams = "=2.20.0"
