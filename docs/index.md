@@ -12,7 +12,7 @@ The product page is [dseams.info](https://dseams.info). The engine book is [docs
 - [Lua and Fennel](https://lua.dseams.info/)
 - [PLUMED](https://plumed.dseams.info/)
 
-[linkcell](https://linkcell.dseams.info/) is a separate library for periodic neighbour search. d-SEAMS builds cutoff lists and mutual k-nearest lists of that kind. It is not a language binding.
+[linkcell](https://linkcell.dseams.info/) is a separate library for periodic neighbour search. d-SEAMS uses it for cutoff lists and mutual k-nearest lists. It is not a language binding.
 
 [Choosing arithmetic with rgsafemath](explanation/rgsafemath.md) shows how to check the linked library and compare a CHILL+ census with compensated products and reproducible sums.
 

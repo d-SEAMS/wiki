@@ -1,6 +1,6 @@
 # linkcell
 
-[linkcell](https://linkcell.dseams.info/) is a periodic neighbour-search library. It is not a language front of d-SEAMS. d-SEAMS builds its own cutoff lists and mutual k-nearest lists. Those lists are the graphs the [rings](rings.md) and the [cages](cages.md) are searched on. linkcell is the same kind of search, as its own package, with its own book.
+[linkcell](https://linkcell.dseams.info/) is a periodic neighbour-search library. It is not a language front of d-SEAMS. d-SEAMS builds its cutoff lists and mutual k-nearest lists with linkcell or with its own cell lists, which return the same pairs. Those lists are the graphs the [rings](rings.md) and the [cages](cages.md) are searched on. linkcell is also a package of its own, with its own book.
 
 The smallest periodic check is two points in a cell of length 10. One sits at 0.2, the other at 9.4. The nearest image of each is the other, and the squared distance is 0.64.
 

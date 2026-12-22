@@ -8,13 +8,14 @@ setting on first use.
 
 ## Check the engine
 
-d-SEAMS 2.19.0 and later, including the
-[d-SEAMS 2.19.1 release](https://github.com/d-SEAMS/seams-core/releases/tag/v2.19.1),
-enable [rgsafemath](https://rgsafemath.rgoswami.me/) by default. The Meson
-fallback pins 0.9.0. Run `seams --features` to check the executable. For a
-system library, `pkg-config --variable=rgsafemath_version seams` reports
-the version or `disabled`. A wheel can carry a different engine from the
-one on your shell path.
+From the
+[d-SEAMS 2.20.0 release](https://github.com/d-SEAMS/seams-core/releases/tag/v2.20.0)
+on, every build links [rgsafemath](https://rgsafemath.rgoswami.me/).
+Versions 2.19.0 and 2.19.1 linked it by default and could be built without
+it. The Meson fallback pins 0.9.0. Run `seams --features` to check the
+executable. For a system library,
+`pkg-config --variable=rgsafemath_version seams` reports the version. A
+wheel can carry a different engine from the one on your shell path.
 
 The same settings apply to Python, Julia, Rust, R, Lua and Fortran through
 the shared engine. Installing the standalone Python package alone cannot
@@ -29,9 +30,13 @@ change the arithmetic compiled into a binding.
   tracks the rounding error in each product and addition
   ([Ogita, Rump and Oishi](https://doi.org/10.1137/030601818)).
 - Choose `repro` for both settings to compare a fixed graph across
-  traversal orders. The dot product requires rgsafemath 0.7.0 or newer.
-  The [reproducible sum](https://doi.org/10.1109/TC.2014.2345391) cannot
-  reconcile different neighbour lists at a geometric cutoff.
+  traversal orders. The
+  [reproducible sum](https://doi.org/10.1109/TC.2014.2345391) cannot
+  reconcile different neighbour lists at a geometric cutoff. From 2.20.0
+  on, one frame has one cutoff graph for any atom order, box origin and
+  thread count, because a pair
+  [at the cutoff](../howto/cutoff.md#pairs-at-the-cutoff) is settled
+  exactly.
 - `ozaki-i` splits operands into slices. [Ozaki Scheme II](https://doi.org/10.1177/10943420261467787)
   uses modular arithmetic. Performance depends on the kernel and the
   length of the dot product.
