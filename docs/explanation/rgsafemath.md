@@ -86,7 +86,7 @@ gives the error bounds for individual kernels.
 
 ### What changes when the backend is enabled?
 
-The [three-build comparison](https://github.com/d-SEAMS/dseams2_repro/blob/1ea2f52eb4d526b8fa360dd0761e2f959208981e/results/reference/zen5-rgsafemath-v090/README.org)
+The [three-build comparison](https://github.com/d-SEAMS/dseams2_repro/blob/a394c26ac88da5bd3f9a7f287b6a18ae3a52c8a7/results/reference/zen5-rgsafemath-v090/README.org)
 holds d-SEAMS at 2.19.0 and changes only the backend. The control
 disables rgsafemath. The other builds use 0.6.0 and 0.9.0. On one
 Zen 5 core, CHILL+ Dot2 took 11.56 ms in the control, 9.98 ms with
@@ -97,11 +97,11 @@ all three builds.
 With eight threads, some calls in every build waited several whole
 milliseconds for a free core on that shared machine. Sums that contain
 these waits do not compare the builds. The record
-[counts the waits](https://github.com/d-SEAMS/dseams2_repro/blob/1ea2f52eb4d526b8fa360dd0761e2f959208981e/results/reference/zen5-rgsafemath-v090/README.org#with-eight-threads)
+[counts the waits](https://github.com/d-SEAMS/dseams2_repro/blob/a394c26ac88da5bd3f9a7f287b6a18ae3a52c8a7/results/reference/zen5-rgsafemath-v090/README.org#with-eight-threads)
 and repeats the comparison without them. The control and 0.9.0 then take
-the same time for FP64 and Ozaki-I, and 0.9.0 is 1.9 times faster for
-Dot2 and 12 times faster for Ozaki-II. From 2.19.1 on, CHILL+ starts no
-thread team to classify a frame with fewer than 16,384 atoms.
+about the same time for FP64 and Ozaki-I, and 0.9.0 is 2.1 times faster
+for Dot2 and 12 times faster for Ozaki-II. From 2.19.1 on, CHILL+ starts
+no thread team to classify a frame with fewer than 16,384 atoms.
 
 ### Do the labels depend on the reduction?
 
