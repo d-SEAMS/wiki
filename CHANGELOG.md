@@ -19,6 +19,7 @@ This repository has no `vX.Y.Z` release tag yet. The notes below summarize `main
 
 ### Fixed
 
+- The arithmetic guide explains the timings with eight threads. Some calls in all three builds waited for a free core, so sums that contain these calls do not compare the builds.
 - Shell examples keep their results under `examples/output` so separate checkouts can run without overwriting each other's files.
 - The nanotube example compares the seven square prisms in the cutoff graph with the five in the mutual graph.
 - Prism counts, PLUMED cage membership and triclinic bounds use the Python frame API. The cutoff sweep updates `Frame.cutoff` in place to invalidate and rebuild the neighbour list for each radius.
