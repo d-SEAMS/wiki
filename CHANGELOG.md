@@ -15,6 +15,7 @@ A tag carries the version of the `d-SEAMS` release that the worked examples run 
 
 - The arithmetic guide compares the CHILL+ census for five products and four reductions on the ice Ih example alongside the archived 2.19.0 benchmark provenance. The runner checks the linked rgsafemath version and uses the same Linux package for the CLI, Julia and Rust.
 - Meerkat adoption statistics page, with a weekly workflow that refreshes the public metrics snapshot.
+- A workflow compares the lockfile of the Rust examples with the published advisories, on each push and once a week.
 - Open Graph, Twitter card, JSON-LD, `robots.txt`, and `llms.txt`.
 - Worked ice-analysis examples, and a Diataxis layout for tutorials, how-to, explanation, and reference.
 - seams-core 2.14.0 CLI and binding pages, including per-atom output, signature guests, shell rings, and IceFeaturizer columns in `feature_names` order.
