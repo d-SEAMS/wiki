@@ -52,15 +52,15 @@ jobs:
         with:
           version: "0.12.5"
           enable-cache: true
-      - name: libseams 2.20.2
+      - name: libseams 2.20.3
         run: |
-          curl -fsSL -o libseams-2.20.2-linux-x86_64.tar.gz -L https://github.com/d-SEAMS/seams-core/releases/download/v2.20.2/libseams-2.20.2-linux-x86_64.tar.gz
-          echo "00de558dcbbf3e95d88aa9b38e3eff1fc7590bebb6fa707f2766d088b707059d  libseams-2.20.2-linux-x86_64.tar.gz" | sha256sum -c
+          curl -fsSL -o libseams-2.20.3-linux-x86_64.tar.gz -L https://github.com/d-SEAMS/seams-core/releases/download/v2.20.3/libseams-2.20.3-linux-x86_64.tar.gz
+          echo "cf786c18c69777e7cb47641d917c51e2e1dbec88d66c8fbab9eb828a1c5b51f6  libseams-2.20.3-linux-x86_64.tar.gz" | sha256sum -c
           mkdir -p "$RUNNER_TEMP/seams"
-          tar -xzf libseams-2.20.2-linux-x86_64.tar.gz -C "$RUNNER_TEMP/seams"
-          echo "SEAMS_HOME=$RUNNER_TEMP/seams/libseams-2.20.2" >> "$GITHUB_ENV"
-          echo "$RUNNER_TEMP/seams/libseams-2.20.2/bin" >> "$GITHUB_PATH"
-          echo "LD_LIBRARY_PATH=$RUNNER_TEMP/seams/libseams-2.20.2/lib" >> "$GITHUB_ENV"
+          tar -xzf libseams-2.20.3-linux-x86_64.tar.gz -C "$RUNNER_TEMP/seams"
+          echo "SEAMS_HOME=$RUNNER_TEMP/seams/libseams-2.20.3" >> "$GITHUB_ENV"
+          echo "$RUNNER_TEMP/seams/libseams-2.20.3/bin" >> "$GITHUB_PATH"
+          echo "LD_LIBRARY_PATH=$RUNNER_TEMP/seams/libseams-2.20.3/lib" >> "$GITHUB_ENV"
       - name: Example packages
         run: |
           uv venv "$RUNNER_TEMP/py"
@@ -80,7 +80,7 @@ jobs:
         run: |
           git init "$RUNNER_TEMP/Dseams.jl"
           git -C "$RUNNER_TEMP/Dseams.jl" remote add origin https://github.com/d-SEAMS/Dseams.jl
-          git -C "$RUNNER_TEMP/Dseams.jl" fetch --depth 1 origin 15df7a70d591a3184847ae9c6d87413867f3fa33
+          git -C "$RUNNER_TEMP/Dseams.jl" fetch --depth 1 origin b4c8d20fbcacc32d87d28dfb764b386c19bb2134
           git -C "$RUNNER_TEMP/Dseams.jl" checkout FETCH_HEAD
           julia --project="$RUNNER_TEMP/Dseams.jl" "$RUNNER_TEMP/Dseams.jl/dev/develop_jll.jl"
           echo "DSEAMS_JL=$RUNNER_TEMP/Dseams.jl" >> "$GITHUB_ENV"
