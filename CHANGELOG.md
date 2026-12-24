@@ -5,11 +5,11 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-A tag carries the version of the `d-SEAMS` release that the worked examples run against. `v2.20.1` is the first one.
+A tag carries the version of the `d-SEAMS` release that the worked examples run against. `v2.20.2` is the first one.
 
 ## [Unreleased]
 
-## [2.20.1] - 2026-12-23
+## [2.20.2] - 2026-12-23
 
 ### Added
 
@@ -34,7 +34,7 @@ A tag carries the version of the `d-SEAMS` release that the worked examples run 
 ### Changed
 
 - The arithmetic guide states that every engine from 2.20.0 on links rgsafemath. The cutoff guide says which pairs a cutoff list holds, and the linkcell page says what the engine uses it for.
-- Worked examples, CI, and the arithmetic guide target `seams-core`, `dseams` and `Dseams.jl` 2.20.1, `pydseamslib` 2.20.2 and `linkcell` 0.8.8 (using `pydseams.read` and the same engine archive as the CLI, Julia, and Rust), covering in-memory mutual prism counts (`Frame.prism_counts(graph="mutual")`), in-place `Frame.cutoff` sweeps, and the 2.19.1 ring-residual and C SOAP fixes.
+- Worked examples, CI, and the arithmetic guide target `seams-core` and `pydseamslib` 2.20.2, `dseams` and `Dseams.jl` 2.20.1, and `linkcell` 0.8.8 (using `pydseams.read` and the same engine archive as the CLI, Julia, and Rust), covering in-memory mutual prism counts (`Frame.prism_counts(graph="mutual")`), in-place `Frame.cutoff` sweeps, and the 2.19.1 ring-residual and C SOAP fixes.
 - Antics analytics on the published site.
 - Repository links point at the d-SEAMS organisation.
 - Community pages moved out of the main learning path, and the 2020 SQM plan is archived as a course artifact.
