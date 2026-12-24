@@ -33,8 +33,8 @@ uv run --locked python scripts/check-dois.py README.md docs
 
 The worked examples are a separate environment. `requirements-examples.txt`
 pins the Python packages. Set `SEAMS_HOME` to the extracted
-[libseams 2.20.2 Linux archive](https://github.com/d-SEAMS/seams-core/releases/tag/v2.20.2)
-and `DSEAMS_JL` to the [Dseams.jl 2.20.1 source](https://github.com/d-SEAMS/Dseams.jl/tree/v2.20.1)
+[libseams 2.20.3 Linux archive](https://github.com/d-SEAMS/seams-core/releases/tag/v2.20.3)
+and `DSEAMS_JL` to the [Dseams.jl 2.20.3 source](https://github.com/d-SEAMS/Dseams.jl/tree/v2.20.3)
 prepared with `dev/develop_jll.jl`. The runner links Julia and the
 locked Rust examples to that installation.
 
