@@ -5,14 +5,17 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-This repository has no `vX.Y.Z` release tag yet. The notes below summarize `main`.
+A tag carries the version of the `d-SEAMS` release that the worked examples run against. `v2.20.2` is the first one.
 
 ## [Unreleased]
+
+## [2.20.2] - 2026-12-23
 
 ### Added
 
 - The arithmetic guide compares the CHILL+ census for five products and four reductions on the ice Ih example alongside the archived 2.19.0 benchmark provenance. The runner checks the linked rgsafemath version and uses the same Linux package for the CLI, Julia and Rust.
 - Meerkat adoption statistics page, with a weekly workflow that refreshes the public metrics snapshot.
+- A workflow compares the lockfile of the Rust examples with the published advisories, on each push and once a week.
 - Open Graph, Twitter card, JSON-LD, `robots.txt`, and `llms.txt`.
 - Worked ice-analysis examples, and a Diataxis layout for tutorials, how-to, explanation, and reference.
 - seams-core 2.14.0 CLI and binding pages, including per-atom output, signature guests, shell rings, and IceFeaturizer columns in `feature_names` order.
@@ -31,7 +34,7 @@ This repository has no `vX.Y.Z` release tag yet. The notes below summarize `main
 ### Changed
 
 - The arithmetic guide states that every engine from 2.20.0 on links rgsafemath. The cutoff guide says which pairs a cutoff list holds, and the linkcell page says what the engine uses it for.
-- Worked examples, CI, and the arithmetic guide target `seams-core`, `pydseamslib`, `dseams` and `Dseams.jl` 2.20.0 (using `pydseams.read` and the same engine archive as the CLI, Julia, and Rust), covering in-memory mutual prism counts (`Frame.prism_counts(graph="mutual")`), in-place `Frame.cutoff` sweeps, and the 2.19.1 ring-residual and C SOAP fixes.
+- Worked examples, CI, and the arithmetic guide target `seams-core` and `pydseamslib` 2.20.2, `dseams` and `Dseams.jl` 2.20.1, and `linkcell` 0.8.8 (using `pydseams.read` and the same engine archive as the CLI, Julia, and Rust), covering in-memory mutual prism counts (`Frame.prism_counts(graph="mutual")`), in-place `Frame.cutoff` sweeps, and the 2.19.1 ring-residual and C SOAP fixes.
 - Antics analytics on the published site.
 - Repository links point at the d-SEAMS organisation.
 - Community pages moved out of the main learning path, and the 2020 SQM plan is archived as a course artifact.

@@ -4,7 +4,7 @@ Fences under docs/ in python, bash, julia, or rust are examples. Each one
 starts with `# example` or `// example`. The process fails if a fence of
 those languages has no marker, or if an example exits non-zero.
 
-SEAMS_HOME is the extracted libseams 2.20.0 tree (bin/seams, lib/, include/).
+SEAMS_HOME is the extracted libseams 2.20.2 tree (bin/seams, lib/, include/).
 DSEAMS_JL is a Dseams.jl checkout prepared with dev/develop_jll.jl.
 """
 
