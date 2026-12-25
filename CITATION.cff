@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+title: "d-SEAMS wiki"
+message: If you use this software, please cite it with the metadata from this file.
+type: software
+abstract: "Tutorials and reference pages for d-SEAMS."
+authors:
+  - family-names: Goswami
+    given-names: Rohit
+    email: rgoswami@ieee.org
+    orcid: "https://orcid.org/0000-0002-2393-8056"
+repository-code: "https://github.com/d-SEAMS/wiki"
+url: "https://wiki.dseams.info"
+license: GFDL-1.3-only
+version: "2.20.4"
+date-released: "2026-12-24"
