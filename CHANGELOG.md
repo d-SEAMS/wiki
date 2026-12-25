@@ -9,6 +9,12 @@ A tag carries the version of the `d-SEAMS` release that the worked examples run 
 
 ## [Unreleased]
 
+## [2.20.4] - 2026-12-24
+
+### Changed
+
+- The worked examples run against `seams-core` `2.20.4`. `pydseamslib` and `Dseams.jl` stay at `2.20.3`, and the Rust examples at `dseams` `2.20.1`.
+
 ## [2.20.3] - 2026-12-24
 
 ### Changed

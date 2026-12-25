@@ -52,15 +52,15 @@ jobs:
         with:
           version: "0.12.5"
           enable-cache: true
-      - name: libseams 2.20.3
+      - name: libseams 2.20.4
         run: |
-          curl -fsSL -o libseams-2.20.3-linux-x86_64.tar.gz -L https://github.com/d-SEAMS/seams-core/releases/download/v2.20.3/libseams-2.20.3-linux-x86_64.tar.gz
-          echo "cf786c18c69777e7cb47641d917c51e2e1dbec88d66c8fbab9eb828a1c5b51f6  libseams-2.20.3-linux-x86_64.tar.gz" | sha256sum -c
+          curl -fsSL -o libseams-2.20.4-linux-x86_64.tar.gz -L https://github.com/d-SEAMS/seams-core/releases/download/v2.20.4/libseams-2.20.4-linux-x86_64.tar.gz
+          echo "f5e669e06ee25ab2cf039377beee45854c633ea751a7b33bc66f73c09c80bd95  libseams-2.20.4-linux-x86_64.tar.gz" | sha256sum -c
           mkdir -p "$RUNNER_TEMP/seams"
-          tar -xzf libseams-2.20.3-linux-x86_64.tar.gz -C "$RUNNER_TEMP/seams"
-          echo "SEAMS_HOME=$RUNNER_TEMP/seams/libseams-2.20.3" >> "$GITHUB_ENV"
-          echo "$RUNNER_TEMP/seams/libseams-2.20.3/bin" >> "$GITHUB_PATH"
-          echo "LD_LIBRARY_PATH=$RUNNER_TEMP/seams/libseams-2.20.3/lib" >> "$GITHUB_ENV"
+          tar -xzf libseams-2.20.4-linux-x86_64.tar.gz -C "$RUNNER_TEMP/seams"
+          echo "SEAMS_HOME=$RUNNER_TEMP/seams/libseams-2.20.4" >> "$GITHUB_ENV"
+          echo "$RUNNER_TEMP/seams/libseams-2.20.4/bin" >> "$GITHUB_PATH"
+          echo "LD_LIBRARY_PATH=$RUNNER_TEMP/seams/libseams-2.20.4/lib" >> "$GITHUB_ENV"
       - name: Example packages
         run: |
           uv venv "$RUNNER_TEMP/py"
