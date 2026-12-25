@@ -1,6 +1,6 @@
 [project]
 name = "dseams-wiki"
-version = "0.1.0"
+version = "2.20.4"
 description = "The d-SEAMS project wiki"
 readme = "README.md"
 requires-python = ">=3.10"
