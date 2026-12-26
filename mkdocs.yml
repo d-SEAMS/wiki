@@ -1,9 +1,11 @@
 # yaml-language-server: $schema=https://squidfunk.github.io/mkdocs-material/schema.json
 
 site_name: d-SEAMS
-site_description: Analyse water and ice structure with d-SEAMS
+site_description: Analyse molecular trajectories with d-SEAMS. Work through examples of ice classification, hydrogen-bond rings, clathrate cages and ions.
 site_author: d-SEAMS Core Team
 site_url: https://wiki.dseams.info
+hooks:
+  - scripts/page_summaries.py
 theme:
   name: material
   custom_dir: overrides
