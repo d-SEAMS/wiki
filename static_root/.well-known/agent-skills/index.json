@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "dseams-wiki",
+      "type": "skill-md",
+      "description": "Navigate d-SEAMS molecular trajectory tutorials, how-to guides, ice classification explanations, and reference materials.",
+      "url": "/.well-known/agent-skills/dseams-wiki/SKILL.md",
+      "digest": "sha256:8e224eacf51cb444844b6832bed86a14010599cad6ef656b2b8f4674a3365655"
+    }
+  ]
+}

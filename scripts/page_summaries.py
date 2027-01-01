@@ -174,3 +174,20 @@ def on_page_markdown(markdown, page, **kwargs):
     if summary:
         page.meta.setdefault("description", summary)
     return markdown
+
+
+def on_post_build(config, **kwargs):
+    """Copy Netlify _headers and /.well-known discovery assets into site_dir."""
+    import shutil
+    from pathlib import Path
+
+    repo_root = Path(__file__).resolve().parents[1]
+    static_root = repo_root / "static_root"
+    site_dir = Path(config["site_dir"])
+    if not static_root.is_dir():
+        return
+    for src in static_root.rglob("*"):
+        if src.is_file():
+            dst = site_dir / src.relative_to(static_root)
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dst)
