@@ -2,6 +2,10 @@
 
 {% block extrahead %}
   {{ super() }}
+  <meta name="color-scheme" content="light">
+  <link rel="alternate" type="text/markdown" title="LLMs Index" href="https://wiki.dseams.info/llms.txt">
+  <link rel="describedby" type="text/markdown" href="https://wiki.dseams.info/llms.txt">
+  <link rel="https://agentskills.io/rel/index" type="application/json" href="https://wiki.dseams.info/.well-known/agent-skills/index.json">
   {% set og_title = page.title ~ " - " ~ config.site_name if page and page.title else config.site_name %}
   {% set og_desc = page.meta.description if (page and page.meta and page.meta.description) else config.site_description %}
   {% set og_url = page.canonical_url if (page and page.canonical_url) else config.site_url %}
@@ -29,7 +33,7 @@
   }
   </script>
   <script defer src="https://antics-api.turtletech.us/antics.js" data-errors="true"></script>
-  <script>window.antics=window.antics||{event:function(){}};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.hostname&&a.hostname!==location.hostname)antics.event('Outbound Link',{url:a.href});});</script>
+  <script defer src="{{ 'assets/js/site-agent.js' | url }}"></script>
   <script defer src="https://snapper.turtletech.us/sembr.js"></script>
 {% endblock %}
 
